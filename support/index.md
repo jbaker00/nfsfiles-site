@@ -24,6 +24,7 @@ The three pages that solve nearly everything:
 - [Access denied]({{ site.baseurl }}/help/errors/nfs_access/) — UID/GID and squash
 - [That folder isn't shared]({{ site.baseurl }}/help/errors/export_not_found/) — export paths per NAS
 - [Every error, explained]({{ site.baseurl }}/help/errors/) — the full list; the app's Learn More button lands on the right one
+- [Known limitations]({{ site.baseurl }}/help/known-issues/) — what the app can't work around, and what to do instead
 
 Background reading: [exports, the insecure option, and ports]({{ site.baseurl }}/help/exports/), [user IDs, groups and squash]({{ site.baseurl }}/help/identity/), [the Local Network permission]({{ site.baseurl }}/help/local-network/).
 

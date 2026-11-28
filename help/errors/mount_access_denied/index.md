@@ -9,7 +9,7 @@ description: "NFS Files error mount_access_denied: The most common NFS error the
 
 The server's MOUNT service answered *access denied* (EACCES). Annoyingly, Linux-based servers — which is nearly every NAS — return exactly the same answer for two different problems:
 
-1. **The export requires privileged ports.** Traditionally, NFS servers only trusted clients connecting from ports below 1024, because only root could open them. iPhone, iPad and Mac apps can't use those ports at all. The export needs the `insecure` option (called *non-privileged ports* on Synology).
+1. **The export requires privileged ports.** Traditionally, NFS servers only trusted clients connecting from ports below 1024, because only root could open them. Current NFS Files connects from such a port, so on an up-to-date app this is rarely the cause. It still is if you're on an older version, if **Settings › Connection › Use a Privileged Port** is off, or if a router or VPN in between rewrites ports ([known limitations]({{ site.baseurl }}/help/known-issues/)). The fix is the `insecure` option (called *non-privileged ports* on Synology). Ubiquiti UNAS has no such option: update NFS Files and leave the setting on.
 2. **Your device's address doesn't match the export's client rule.** Exports are granted to hosts or subnets. If the rule says `192.168.1.0/24` and your phone has `192.168.2.37` (a different Wi-Fi network, a VLAN, a VPN address), you're refused.
 
 ## Tell them apart
