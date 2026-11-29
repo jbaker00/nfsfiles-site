@@ -16,6 +16,7 @@ no_footer: true
 <li>iPad</li>
 <li>Mac</li>
 <li>NFSv3 + NFSv4</li>
+<li>Kerberos</li>
 </ul>
 <div class="cta-row">
 {% include store_badge.html line1="Download on the" %}
@@ -63,6 +64,12 @@ no_footer: true
 <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
 <h3>Inspect Server</h3>
 <p>A free NFS-only diagnostic: who the server thinks you are, the export list with client rules, and the portmapper's RPC table.</p>
+</div>
+
+<div class="feature">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2m-4 4l3 3m-6 0l3 3"/></svg></span>
+<h3>Kerberos sign-in</h3>
+<p>Free: connect to shares that require Kerberos (krb5, krb5i, krb5p), such as Active Directory and FreeIPA file servers. <a href="{{ site.baseurl }}/help/errors/krb_required/">How to set it up</a>.</p>
 </div>
 
 </div>
