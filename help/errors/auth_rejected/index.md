@@ -27,6 +27,6 @@ Add `sys` to the share's security options. Kerberos can stay enabled alongside i
 
 - **QNAP, Unraid, UGREEN:** don't offer Kerberos-only NFS from their UIs; if you see this error there, the server is probably restricting by client address instead — see [access denied]({{ site.baseurl }}/help/errors/mount_access_denied/).
 
-## NFS Files does not support Kerberos
+## Or sign in with Kerberos
 
-That's deliberate: Kerberos needs a KDC, keytabs, and a domain, none of which exist on a home network. If your workplace NAS is Kerberos-only, ask the administrator for a `sys`-secured export for your subnet, or use their VPN and a different client.
+From version 2.4, NFS Files can sign in to Kerberos-only shares. Edit the server, turn on **Sign In with Kerberos**, and enter your user, realm and password. See [this folder requires Kerberos]({{ site.baseurl }}/help/errors/krb_required/) for each field.
