@@ -2,7 +2,7 @@
 title: "Exports, the insecure option, and ports"
 kicker: Help
 summary: "An export is a folder the server shares, plus a rule about who may mount it and how. Three settings in that rule account for nearly every failed first connection."
-description: "What an NFS export is, why the insecure option matters for iPhone and Mac apps, and which ports NFS uses."
+description: "What an NFS export is, what the insecure option does (and why current NFS Files no longer needs it), and which ports NFS uses."
 ---
 
 ## What an export is
@@ -20,14 +20,16 @@ Every NAS UI is a front end for exactly this. The parts that matter:
 | `/srv/nfs/media` | The folder — the **export path** you type in NFS Files. | [That folder isn't shared]({{ site.baseurl }}/help/errors/export_not_found/) |
 | `192.168.1.0/24` | Who may connect — a host, a subnet, or `*`. | [The server refused this device]({{ site.baseurl }}/help/errors/mount_access_denied/) |
 | `rw` / `ro` | Read-write or read-only. | [The share is read-only]({{ site.baseurl }}/help/errors/nfs_rofs/) |
-| `insecure` | Accept connections from ports above 1024. **Required for iPhone, iPad and Mac apps.** | [The server refused this device]({{ site.baseurl }}/help/errors/mount_access_denied/) |
+| `insecure` | Accept connections from ports above 1024. Not needed by current NFS Files; harmless to leave on. Older versions require it. | [The server refused this device]({{ site.baseurl }}/help/errors/mount_access_denied/) |
 | `all_squash,anonuid=…` | Map every client to one user. Recommended. | [Access denied]({{ site.baseurl }}/help/errors/nfs_access/) |
 | `no_subtree_check` | Skip a check that can spuriously refuse subfolder mounts. Recommended. | subfolder mounts refused |
 | `sync` | Commit writes before acknowledging. Safer; the default on modern servers. | — |
 
 ## Why `insecure` matters so much
 
-Old NFS servers only trusted clients connecting from **ports below 1024**, because on a 1980s Unix machine only root could open those, and so a low source port "proved" the request came from the OS rather than a user program. On iPhone, iPad and sandboxed Mac apps, *no* app can open a port below 1024. Without `insecure`, the server refuses before it even looks at the UID.
+Old NFS servers only trusted clients connecting from **ports below 1024**, because on a 1980s Unix machine only root could open those, and so a low source port "proved" the request came from the OS rather than a user program. Without `insecure`, a server refuses any client on a higher port before it even looks at the UID.
+
+**Current NFS Files connects from a port below 1024**, the way a computer's own NFS client does, so it gets in whether or not the share has `insecure`. That matters most on NAS boxes with no switch for it at all, such as Ubiquiti UNAS (UniFi Drive). Versions before this change used ordinary high ports, so on those, `insecure` is still required. If a server that used to work stops connecting, **Settings › Connection › Use a Privileged Port** turns the new behaviour off. See [known limitations]({{ site.baseurl }}/help/known-issues/).
 
 The name is unfortunate: the option doesn't make anything less secure on a network where all clients are personal devices anyway — the "security" it removes never applied to them.
 
