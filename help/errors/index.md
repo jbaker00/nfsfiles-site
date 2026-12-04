@@ -50,4 +50,23 @@ summary: "What each message NFS Files can show means, and what fixes it. Tap Lea
 <li><a href="{{ site.baseurl }}/help/errors/nfs_grace/"><code>nfs_grace</code> The server is still starting up</a><br><span>The NFSv4 server just restarted and is in its grace period (typically 90 seconds) while old clients reclaim their state. Wait a minute and retry.</span></li>
 </ul>
 
+## Kerberos sign-in
+
+<ul class="errlist">
+<li><a href="{{ site.baseurl }}/help/errors/krb_not_configured/"><code>krb_not_configured</code> Kerberos needs a user name and a realm</a><br><span>Sign In with Kerberos is on, but the user name or the realm is missing, so the app has nobody to sign in as.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_kdc_not_found/"><code>krb_kdc_not_found</code> Couldn't find the Kerberos login server</a><br><span>The app doesn't know where the realm's login server (KDC) is: the name in Login Server doesn't resolve on this device, or none was given and DNS doesn't advertise one.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_kdc_unreachable/"><code>krb_kdc_unreachable</code> The Kerberos login server didn't answer</a><br><span>The app found the login server (KDC) but nothing answered on its Kerberos port. It's down, a firewall is in the way, or the port is wrong.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_bad_password/"><code>krb_bad_password</code> Kerberos sign-in failed: wrong password</a><br><span>The login server rejected the password for this user.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_unknown_user/"><code>krb_unknown_user</code> The login server doesn't know that user</a><br><span>The KDC has no account with that name in that realm. Usually a typo in User, or the wrong Realm.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_password_expired/"><code>krb_password_expired</code> Your Kerberos password has expired</a><br><span>The login server accepted the account but the password has expired, so it won't issue a ticket until it's changed.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_account_locked/"><code>krb_account_locked</code> Your Kerberos account is locked or disabled</a><br><span>The login server refused to sign this account in: it's disabled, locked after too many wrong passwords, or outside its allowed hours.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_clock_skew/"><code>krb_clock_skew</code> This device's clock is wrong for Kerberos</a><br><span>Kerberos refuses sign-ins from devices whose clock is more than about 5 minutes away from the server's.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_no_service_principal/"><code>krb_no_service_principal</code> Kerberos doesn't know this NFS server</a><br><span>The login server has no Kerberos identity for the server under the name the app used. Almost always: the server was entered by IP address or by a short name instead of its full DNS name.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_no_ticket/"><code>krb_no_ticket</code> There's no Kerberos ticket for this user</a><br><span>No password is saved for this server, and there's no existing Kerberos ticket to use instead.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_server_rejected/"><code>krb_server_rejected</code> The NFS server refused the Kerberos sign-in</a><br><span>You signed in at the login server fine, but the NFS server didn't accept the ticket. The server isn't set up for Kerberos, or its keys don't match the login server's.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_level_refused/"><code>krb_level_refused</code> This folder needs a different Kerberos security level</a><br><span>The shared folder only accepts a different Kerberos level than the one chosen in Security, for example Encrypted when you chose Sign-in only.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_required/"><code>krb_required</code> This folder requires Kerberos</a><br><span>The shared folder only accepts Kerberos sign-in, and Kerberos isn't turned on for this server in NFS Files.</span></li>
+<li><a href="{{ site.baseurl }}/help/errors/krb_other/"><code>krb_other</code> Kerberos sign-in failed</a><br><span>Kerberos reported an error the app doesn't recognise. The message shows Kerberos's own description.</span></li>
+</ul>
+
 Something not listed? The app shows codes like `nfs_status_123` for statuses it hasn't seen before — email the code and what you were doing.
